@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Check Your Code!</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding-top: 50px;
+      background: #f3f3f3;
+      transition: background 0.4s;
+    }
+    .input-box {
+      padding: 10px;
+      font-size: 1.2em;
+      width: 150px;
+      margin-bottom: 15px;
+    }
+    .submit-btn {
+      padding: 10px 25px;
+      font-size: 1.1em;
+      cursor: pointer;
+    }
+    /* Feedback screens */
+    .green {
+      background: #38bf4b;
+      color: #fff;
+    }
+    .red {
+      background: #b81920;
+      color: #fff;
+    }
+    .message {
+      margin-top: 30px;
+      font-size: 1.5em;
+      font-weight: bold;
+      opacity: 0.88;
+    }
+  </style>
+</head>
+<body>
+  <h1>Student Code Entry</h1>
+  <input class="input-box" type="text" id="code-box" placeholder="Enter code..." autocomplete="off">
+  <br>
+  <button class="submit-btn" onclick="checkCode()">Check Code</button>
+  <div id="feedback" class="message"></div>
+
+  <script>
+    function checkCode(){
+      const input = document.getElementById('code-box').value.trim();
+      const feedback = document.getElementById('feedback');
+      if(input === "2050"){
+        document.body.className = "green";
+        feedback.textContent = "Correct! 🎉";
+      } else {
+        document.body.className = "red";
+        feedback.textContent = "Wrong code. Try again.";
+      }
+    }
+  </script>
+</body>
+</html>
